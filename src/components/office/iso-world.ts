@@ -53,9 +53,10 @@ const SLAB_H = 0.14;
 const ROOM_H = STACK_PITCH - SLAB_H - 0.06;
 const PAD_R = 0.7;
 const BOT_H = 0.5;
-const VIEW = 19.5;
 const OFFSET = new Vector3(24, 24, 24);
 const FLOOR_STACK = stackedFloors();
+/** Extra floor grows the frame by about one stack pitch in screen space. */
+const VIEW = 19.5 + Math.max(0, FLOOR_STACK.length - 7) * 2.6;
 const NIGHT_LAMP = new Color("#ffd27a");
 
 const FLOOR_TINT: Record<FloorId, string> = {
@@ -65,6 +66,7 @@ const FLOOR_TINT: Record<FloorId, string> = {
   marketing: "#f6e6ee",
   transactions: "#f6f0e3",
   research: "#e4eef3",
+  analyzer: "#e7f5fb",
   media: "#f3ebdf",
 };
 
@@ -246,7 +248,7 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
   const right = new Vector3();
   const up = new Vector3();
 
-  const home = new Vector3(0, floorBaseY(3, 0) + 1.2, 0);
+  const home = new Vector3(0, homeY(0), 0);
   const goal = home.clone();
   const target = home.clone();
   let goalZoom = 1;
@@ -433,6 +435,8 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
         return cabinet();
       case "bookshelves":
         return bookshelves();
+      case "chart":
+        return chartStand();
       case "camera-light":
         return cameraLight();
       default:
@@ -534,6 +538,24 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
         }
       }
     }
+    return group;
+  }
+
+  function chartStand(): Group {
+    const group = new Group();
+    const board = sharedLambert("#f7f4ee");
+    put(group, sharedGeo(new BoxGeometry(1.7, 1.25, 0.08)), board, 0, 1.05, 0);
+    const bars = [
+      { h: 0.42, x: -0.42, hex: "#bae6fd" },
+      { h: 0.82, x: 0, hex: "#7dd3fc" },
+      { h: 0.6, x: 0.42, hex: "#e0f2fe" },
+    ];
+    for (const bar of bars) {
+      put(group, sharedGeo(new BoxGeometry(0.26, bar.h, 0.05)), sharedLambert(bar.hex), bar.x, 0.58 + bar.h / 2, 0.05);
+    }
+    const leg = sharedLambert("#f4f1ea");
+    put(group, sharedGeo(new BoxGeometry(0.1, 0.62, 0.1)), leg, -0.62, 0.31, 0.12);
+    put(group, sharedGeo(new BoxGeometry(0.1, 0.62, 0.1)), leg, 0.62, 0.31, 0.12);
     return group;
   }
 
@@ -736,6 +758,19 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
         group.add(cube);
         break;
       }
+      case "chart": {
+        const bars = [
+          { h: BOT_H * 0.7, x: -BOT_H * 0.42 },
+          { h: BOT_H * 1.15, x: 0 },
+          { h: BOT_H * 0.88, x: BOT_H * 0.42 },
+        ];
+        for (const bar of bars) {
+          const mesh = new Mesh(markLocal(new BoxGeometry(BOT_H * 0.32, bar.h, BOT_H * 0.32)), mat);
+          mesh.position.set(bar.x, bar.h / 2, 0);
+          group.add(mesh);
+        }
+        break;
+      }
       default:
         break;
     }
@@ -775,6 +810,8 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
         return BOT_H * 0.62;
       case "diamond":
         return BOT_H * 0.58;
+      case "chart":
+        return BOT_H * 0.9;
       case "star":
         return BOT_H * 0.52;
       default:
@@ -796,6 +833,8 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
         return BOT_H * 0.28;
       case "teardrop":
         return BOT_H * 0.36;
+      case "chart":
+        return BOT_H * 0.22;
       case "blob":
         return BOT_H * 0.54;
       default:
@@ -924,7 +963,7 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
       const group = floorGroups.get(floor.id);
       if (group) group.position.y = floorBaseY(floor.level, explodeT) + 0.02;
     }
-    roof.position.y = floorBaseY(7, explodeT) + 0.02;
+    roof.position.y = floorBaseY(FLOOR_STACK.length, explodeT) + 0.02;
     const fit = 1 / (1 + explodeT * 0.5);
     camera.zoom = zoom * fit;
     camera.position.copy(target).add(OFFSET);
@@ -953,7 +992,7 @@ export function mountIsoOffice(canvas: HTMLCanvasElement, hooks: IsoHooks): () =
     goal.addScaledVector(up, dy * worldPerPx);
     goal.x = clamp(goal.x, -28, 28);
     goal.z = clamp(goal.z, -28, 28);
-    goal.y = clamp(goal.y, -4, floorBaseY(7, 1) + 8);
+    goal.y = clamp(goal.y, -4, floorBaseY(FLOOR_STACK.length, 1) + 8);
     gliding = false;
     target.copy(goal);
   }
@@ -1258,7 +1297,8 @@ function pixelRatio(): number {
 }
 
 function homeY(explode: number): number {
-  const mid = (floorBaseY(0, explode) + floorBaseY(6, explode) + STACK_PITCH) / 2;
+  const top = FLOOR_STACK.length - 1;
+  const mid = (floorBaseY(0, explode) + floorBaseY(top, explode) + STACK_PITCH) / 2;
   return mid - 1.6;
 }
 

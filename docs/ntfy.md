@@ -36,6 +36,6 @@ Other accepted payloads:
 {"routines":{"bot":"RE Media Studio","items":["Cut reel","Grade color"]}}
 ```
 
-Chat `url` values are shown as text and are not opened. Routine payloads are stored inactive and are not scheduled. Bots outside the seven-seat allowlist are dropped, including older names on the same shared channel.
+Chat `url` values are shown as text and are not opened. Routine payloads are stored inactive and are not scheduled. Bots outside the eight-seat allowlist are dropped, including older names on the same shared channel. `Property Analyzer` and the alias `analyzer` both map to Property Analyzer.
 
 The app polls history for `since=24h` and then keeps one live `/{topic}/json` tail. The activity feed shows the newest 100 status lines. HTTP 429 uses `Retry-After` when it is longer than the backoff, and never retries sooner than 5 seconds.

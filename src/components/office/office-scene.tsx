@@ -170,6 +170,12 @@ function SeatCallout({
             <span data-media-role>{bot.role}</span>
           </>
         ) : null}
+        {bot && slot.floorId === "analyzer" ? (
+          <>
+            <span className="k">role</span>
+            <span data-analyzer-role>{bot.role}</span>
+          </>
+        ) : null}
       </div>
       {bot ? (
         <p>
@@ -189,6 +195,7 @@ function SeatCallout({
           {look.label}. {look.note}
         </p>
       ) : null}
+      {bot && slot.floorId === "analyzer" ? <p className="info">{bot.summary}</p> : null}
       {bot && botRequiresMlsSetup(bot.id) ? (
         <p className="info">Northeast Florida MLS access required. Not connected.</p>
       ) : null}

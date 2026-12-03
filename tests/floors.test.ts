@@ -10,6 +10,7 @@ import {
   MARKET_RESEARCH_ID,
   MEDIA_STUDIO_ID,
   OFFICE_BOTS,
+  PROPERTY_ANALYZER_ID,
   chatLinkForBot,
   matchBot,
 } from "@/lib/office/allowlist";
@@ -25,11 +26,12 @@ const IDS = [
   MARKETING_DESK_ID,
   CLOSING_DESK_ID,
   MARKET_RESEARCH_ID,
+  PROPERTY_ANALYZER_ID,
   MEDIA_STUDIO_ID,
 ];
 
 describe("floor roster", () => {
-  it("stacks the seven floors in order with one confirmed bot each", () => {
+  it("stacks the eight floors in order with one confirmed bot each", () => {
     expect(FLOORS.map((floor) => floor.id)).toEqual([
       "hq",
       "leads",
@@ -37,12 +39,13 @@ describe("floor roster", () => {
       "marketing",
       "transactions",
       "research",
+      "analyzer",
       "media",
     ]);
     expect(OFFICE_BOTS.map((bot) => bot.floorId)).toEqual(FLOORS.map((floor) => floor.id));
-    expect(new Set(IDS).size).toBe(7);
+    expect(new Set(IDS).size).toBe(8);
     expect(OFFICE_BOTS.map((bot) => bot.id)).toEqual(IDS);
-    expect(TEAMS).toHaveLength(7);
+    expect(TEAMS).toHaveLength(8);
     expect(ROUTINES_ENABLED).toBe(false);
   });
 
@@ -54,6 +57,7 @@ describe("floor roster", () => {
       "RE Marketing Desk",
       "RE Closing Desk",
       "RE Market Research",
+      "Property Analyzer",
       "RE Media Studio",
     ]);
     for (const bot of OFFICE_BOTS) {
@@ -180,9 +184,32 @@ describe("floor roster", () => {
         name: "RE Market Research",
         role: "Commercial and residential market analysis, neighborhoods, and valuations",
       },
+      {
+        floorId: "analyzer",
+        name: "Property Analyzer",
+        role: "analyzer",
+      },
       { floorId: "media", name: "RE Media Studio", role: creative },
     ]);
     expect(initialSeats().find((seat) => seat.slotId === "leads.caller")?.occupantId).toBe("stavros");
+    const analyzer = OFFICE_BOTS.find((bot) => bot.id === PROPERTY_ANALYZER_ID);
+    expect(analyzer).toMatchObject({
+      name: "Property Analyzer",
+      floorId: "analyzer",
+      lane: "Analyzer",
+      role: "analyzer",
+      summary: "Full deal analysis: comps, ARV, rehab budget, cash flow, ROI, risk flags.",
+    });
+    expect(FLOORS.find((floor) => floor.id === "analyzer")).toMatchObject({
+      name: "Analyzer",
+      summary: "Full deal analysis: comps, ARV, rehab budget, cash flow, ROI, risk flags.",
+    });
+    expect(TEAMS.find((team) => team.id === "analyzer")).toMatchObject({
+      name: "Analyzer team",
+      floorId: "analyzer",
+      slotIds: ["analyzer.desk"],
+    });
+    expect(initialSeats().find((seat) => seat.slotId === "analyzer.desk")?.occupantId).toBe(PROPERTY_ANALYZER_ID);
   });
 
   it("rejects older roster names and the retired coordinator id", () => {
@@ -193,6 +220,9 @@ describe("floor roster", () => {
     expect(matchBot("63630cda-0d74-428a-a066-f5ae66bbcba3").result).toBe("excluded");
     expect(matchBot(MANAGER_ID)).toEqual({ result: "allowed", botId: MANAGER_ID });
     expect(matchBot("RE Leads Watch")).toEqual({ result: "allowed", botId: LEADS_WATCH_ID });
+    expect(matchBot("Property Analyzer")).toEqual({ result: "allowed", botId: PROPERTY_ANALYZER_ID });
+    expect(matchBot("analyzer")).toEqual({ result: "allowed", botId: PROPERTY_ANALYZER_ID });
+    expect(matchBot(PROPERTY_ANALYZER_ID)).toEqual({ result: "allowed", botId: PROPERTY_ANALYZER_ID });
     expect(matchBot("someone else").result).toBe("unknown");
     expect(JSON.stringify(OFFICE_BOTS)).not.toContain("63630cda-0d74-428a-a066-f5ae66bbcba3");
   });

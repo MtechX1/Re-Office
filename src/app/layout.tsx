@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Stavros RE Office",
   description:
-    "Static office viewer for seven floors. BoldTrail, Vulcan 7, Crexi, LoopNet, and Northeast Florida MLS are not connected.",
+    "Static office viewer for eight floors. BoldTrail, Vulcan 7, Crexi, LoopNet, and Northeast Florida MLS are not connected.",
   referrer: "no-referrer",
 };
 

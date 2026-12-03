@@ -13,6 +13,7 @@ export type FloorProp =
   | "board"
   | "cabinet"
   | "bookshelves"
+  | "chart"
   | "camera-light";
 
 export const FLOOR_PROPS = {
@@ -22,6 +23,7 @@ export const FLOOR_PROPS = {
   marketing: "board",
   transactions: "cabinet",
   research: "bookshelves",
+  analyzer: "chart",
   media: "camera-light",
 } as const satisfies Record<FloorId, FloorProp>;
 

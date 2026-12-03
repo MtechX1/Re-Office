@@ -212,6 +212,11 @@ function TeamStatus({
                 {defined.summary}
               </p>
             ) : null}
+            {floor.id === "analyzer" && defined ? (
+              <p className="info" data-analyzer-role>
+                {defined.summary}
+              </p>
+            ) : null}
             {services.map((service) => (
               <p key={service.id} className="info">
                 {service.product} · {service.role} · not connected

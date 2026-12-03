@@ -1,9 +1,9 @@
 import { OFFICE_BOTS, type BotId } from "@/lib/office/allowlist";
 import type { OccupantId } from "@/lib/office/assignments";
 
-export type FigureMark = "bar" | "watch" | "house" | "flag" | "page" | "lens" | "play" | "none";
+export type FigureMark = "bar" | "watch" | "house" | "flag" | "page" | "lens" | "chart" | "play" | "none";
 export type FigureShape = "bot" | "human";
-export type FigureSilhouette = "blob" | "teardrop" | "sphere" | "star" | "capsule" | "diamond" | "cube" | "human";
+export type FigureSilhouette = "blob" | "teardrop" | "sphere" | "star" | "capsule" | "diamond" | "chart" | "cube" | "human";
 
 export interface FigureSpec {
   occupantId: OccupantId;
@@ -58,6 +58,13 @@ const BOT_FIGURES: Record<BotId, Omit<FigureSpec, "occupantId" | "name" | "postu
     body: "#6d28d9",
     head: "#4c1d95",
     mark: "lens",
+  },
+  "1e72ac85-3781-40c7-b9c7-1fb872c11320": {
+    shape: "bot",
+    silhouette: "chart",
+    body: "#0369a1",
+    head: "#0c4a6e",
+    mark: "chart",
   },
   "8a76c58f-cbf6-478b-93df-75075e074916": {
     shape: "bot",
