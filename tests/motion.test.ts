@@ -23,7 +23,7 @@ import {
 import type { BotStatusName } from "@/lib/ntfy/parser";
 
 const STATUSES: BotStatusName[] = ["working", "idle", "waiting_user", "error", "done"];
-const BOT_SHAPES: FigureSilhouette[] = ["blob", "teardrop", "sphere", "star", "capsule", "diamond", "cube"];
+const BOT_SHAPES: FigureSilhouette[] = ["blob", "teardrop", "sphere", "star", "capsule", "diamond", "chart", "cube"];
 
 describe("status motion", () => {
   it("maps each ntfy status onto its own animation and leaves the status word unchanged", () => {
@@ -135,16 +135,17 @@ describe("terminal status copy", () => {
   });
 
   it("says all live only when the stream is up and every bot has reported", () => {
-    expect(connectionLine("live", 7)).toBe("connected. 7 bots on 7 floors, all live");
-    expect(connectionLine("live", 7.9)).toBe("connected. 7 bots on 7 floors, all live");
-    expect(connectionLine("live", 3)).toBe("connected. 3 bots on 7 floors");
-    expect(connectionLine("live", 1)).toBe("connected. 1 bot on 7 floors");
-    expect(connectionLine("connecting", 7)).toBe("connecting. 7 bots on 7 floors");
-    expect(connectionLine("rate_limited", 2)).toBe("waiting on the stream. 2 bots on 7 floors");
-    expect(connectionLine("backing_off", 0)).toBe("reconnecting. 0 bots on 7 floors");
-    expect(connectionLine("stopped", 4)).toBe("stopped. 4 bots on 7 floors");
-    expect(connectionLine("unconfigured", 0)).toBe("offline. 0 bots on 7 floors");
-    expect(connectionLine("live", Number.NaN)).toBe("connected. 0 bots on 7 floors");
+    expect(connectionLine("live", 8)).toBe("connected. 8 bots on 8 floors, all live");
+    expect(connectionLine("live", 8.9)).toBe("connected. 8 bots on 8 floors, all live");
+    expect(connectionLine("live", 7.9)).toBe("connected. 7 bots on 8 floors");
+    expect(connectionLine("live", 3)).toBe("connected. 3 bots on 8 floors");
+    expect(connectionLine("live", 1)).toBe("connected. 1 bot on 8 floors");
+    expect(connectionLine("connecting", 8)).toBe("connecting. 8 bots on 8 floors");
+    expect(connectionLine("rate_limited", 2)).toBe("waiting on the stream. 2 bots on 8 floors");
+    expect(connectionLine("backing_off", 0)).toBe("reconnecting. 0 bots on 8 floors");
+    expect(connectionLine("stopped", 4)).toBe("stopped. 4 bots on 8 floors");
+    expect(connectionLine("unconfigured", 0)).toBe("offline. 0 bots on 8 floors");
+    expect(connectionLine("live", Number.NaN)).toBe("connected. 0 bots on 8 floors");
     expect(connectionTone("live")).toBe("ok");
     expect(connectionTone("rate_limited")).toBe("bad");
     expect(connectionTone("backing_off")).toBe("bad");
@@ -163,16 +164,18 @@ describe("isometric floor layout", () => {
       "03_MARKETING",
       "04_TRANSACTIONS",
       "05_RESEARCH",
-      "06_MEDIA",
+      "06_ANALYZER",
+      "07_MEDIA",
     ]);
-    expect(stack.find((floor) => floor.id === "hq")).toMatchObject({ level: 6, prop: "meeting-table" });
+    expect(stack.find((floor) => floor.id === "hq")).toMatchObject({ level: 7, prop: "meeting-table" });
+    expect(stack.find((floor) => floor.id === "analyzer")).toMatchObject({ level: 1, prop: "chart" });
     expect(stack.find((floor) => floor.id === "media")).toMatchObject({ level: 0, prop: "camera-light" });
     expect(stack.find((floor) => floor.id === "listings")?.prop).toBe("file-cabinets");
     expect(stack.find((floor) => floor.id === "research")?.prop).toBe("bookshelves");
     expect(stack.find((floor) => floor.id === "transactions")?.prop).toBe("cabinet");
     expect(stack.find((floor) => floor.id === "marketing")?.prop).toBe("board");
     expect(stack.find((floor) => floor.id === "leads")?.prop).toBe("phones");
-    expect(new Set(stack.map((floor) => floor.prop)).size).toBe(7);
+    expect(new Set(stack.map((floor) => floor.prop)).size).toBe(8);
     expect(floorLabel("HQ", 0)).toBe("00_HQ");
     expect(stack.map((floor) => floor.id)).toEqual(FLOORS.map((floor) => floor.id));
   });
@@ -191,7 +194,7 @@ describe("isometric floor layout", () => {
       expect(desks.length).toBe(floor.id === "leads" ? 2 : 1);
     }
     const ids = FLOORS.flatMap((floor) => deskPoints(floor.id).map((desk) => desk.slotId));
-    expect(new Set(ids).size).toBe(8);
+    expect(new Set(ids).size).toBe(9);
   });
 
   it("gives each bot a distinct silhouette and Stavros a human figure", () => {

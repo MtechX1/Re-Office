@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MEDIA_STUDIO_ID, OFFICE_BOTS } from "@/lib/office/allowlist";
+import { MEDIA_STUDIO_ID, OFFICE_BOTS, PROPERTY_ANALYZER_ID, matchBot } from "@/lib/office/allowlist";
 import { applyInbound, assignOfficeSeat, createOfficeState, restoreRoster } from "@/lib/office/state";
 import type { ParsedMessage } from "@/lib/ntfy/parser";
 
@@ -15,7 +15,7 @@ describe("office state", () => {
     expect(state.activity).toEqual([]);
     expect(state.usage).toBeNull();
     expect(state.statuses).toEqual({});
-    expect(state.seats).toHaveLength(8);
+    expect(state.seats).toHaveLength(9);
     expect(Object.keys(state.statuses)).toHaveLength(0);
   });
 
@@ -133,7 +133,30 @@ describe("office state", () => {
       groups: [{ id: "old", name: "Old", bots: ["Clip Bot", "RE Media Studio"] }],
     });
     expect(groups.groups).toEqual([{ id: "old", name: "Old", botIds: [MEDIA_STUDIO_ID] }]);
-    expect(OFFICE_BOTS).toHaveLength(7);
+    expect(OFFICE_BOTS).toHaveLength(8);
+  });
+
+  it("seats Property Analyzer from its name, alias, and id", () => {
+    for (const bot of ["Property Analyzer", "analyzer", PROPERTY_ANALYZER_ID]) {
+      expect(matchBot(bot)).toEqual({ result: "allowed", botId: PROPERTY_ANALYZER_ID });
+      const next = apply(
+        { kind: "status", bot, status: "working", step: "Pricing the rehab" },
+        `analyzer-${bot}`,
+      );
+      expect(next.statuses[PROPERTY_ANALYZER_ID]).toEqual({
+        status: "working",
+        step: "Pricing the rehab",
+      });
+      expect(next.seats.find((seat) => seat.slotId === "analyzer.desk")?.occupantId).toBe(PROPERTY_ANALYZER_ID);
+      expect(next.activity.map((entry) => entry.text).join(" ")).toContain("Property Analyzer");
+    }
+    const usage = apply({
+      kind: "usage",
+      total_used_pct: 11,
+      resets_at: "2026-12-01T00:00:00Z",
+      bots: [{ bot: "Property Analyzer", used_pct: 3 }],
+    });
+    expect(usage.usage?.bots).toEqual([{ botId: PROPERTY_ANALYZER_ID, usedPct: 3 }]);
   });
 
   it("can rearrange allowlisted desks locally and restore the roster", () => {

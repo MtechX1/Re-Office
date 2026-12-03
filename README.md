@@ -1,6 +1,6 @@
 # Stavros RE Office
 
-Static viewer for a seven-floor real estate office. It shows the confirmed roster, disconnected source cards, an empty activity feed, and an empty usage panel. It listens to one shared [ntfy](https://ntfy.sh) topic when you provide that topic locally. It does not publish, run routines, log into BoldTrail, place calls, or import MLS data.
+Static viewer for an eight-floor real estate office. It shows the confirmed roster, disconnected source cards, an empty activity feed, and an empty usage panel. It listens to one shared [ntfy](https://ntfy.sh) topic when you provide that topic locally. It does not publish, run routines, log into BoldTrail, place calls, or import MLS data.
 
 Building this project writes files on your machine. It does not put the viewer on the public internet.
 
@@ -49,6 +49,7 @@ The page stores a fragment topic in the browser and removes the fragment. A `?to
 | Marketing | RE Marketing Desk | `7d21784b-1021-4693-be2f-9d7ffd578722` |
 | Transactions | RE Closing Desk | `4be523e7-0852-47d0-859e-efc51c4e8335` |
 | Research | RE Market Research | `2d5decd1-e475-4c78-9281-85fc6baca121` |
+| Analyzer | Property Analyzer | `1e72ac85-3781-40c7-b9c7-1fb872c11320` |
 | Media | RE Media Studio | `8a76c58f-cbf6-478b-93df-75075e074916` |
 
 Chat links use `grokbot://app/v1/agent?id=<id>`. A bot panel includes that link. The viewer does not open inbound ntfy URLs.
@@ -60,6 +61,8 @@ RE Leads Watch is assigned to watch BoldTrail and flag new leads for Stavros. Bo
 RE Listings Desk covers commercial and residential comps, listing prep, photos, and descriptions. Named sources: Crexi, LoopNet (comps and inventory), and Northeast Florida MLS.
 
 RE Market Research covers commercial and residential market analysis, neighborhoods, and valuations. It also names Northeast Florida MLS.
+
+Property Analyzer sits on the Analyzer floor. Its role is analyzer. It covers full deal analysis: comps, ARV, rehab budget, cash flow, ROI, and risk flags. Status messages named `Property Analyzer` or `analyzer` map to that desk.
 
 RE Media Studio is the only seat on the Media floor. It covers photo and video edits, short captioned clips, and other creative pieces.
 

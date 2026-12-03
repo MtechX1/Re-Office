@@ -83,7 +83,7 @@ describe("desk activity aggregation", () => {
       workingMsToday: 60 * 60 * 1000,
     });
     expect(rows.find((row) => row.botId === MARKET_RESEARCH_ID)?.quiet).toBe(true);
-    expect(rows).toHaveLength(7);
+    expect(rows).toHaveLength(8);
   });
 
   it("lists the newest status lines first and can filter by floor", () => {

@@ -2,7 +2,8 @@
 
 ## Decided
 
-- The office has these seven bots, one per floor: RE Office Manager, RE Leads Watch, RE Listings Desk, RE Marketing Desk, RE Closing Desk, RE Market Research, RE Media Studio.
+- The office has these eight bots, one per floor: RE Office Manager, RE Leads Watch, RE Listings Desk, RE Marketing Desk, RE Closing Desk, RE Market Research, Property Analyzer, RE Media Studio.
+- Property Analyzer is the analyzer floor. Its role is analyzer. It covers full deal analysis: comps, ARV, rehab budget, cash flow, ROI, and risk flags. ntfy names `Property Analyzer` and `analyzer` map to it.
 - Media is the single creative floor. RE Media Studio covers photo and video edits, short captioned clips, and other creative pieces. Clip Bot and Visuals Bot are not seated, and messages under those names are ignored. Hollywood Bot is not part of this office.
 - Stavros is the human caller and covers commercial and residential work.
 - The leads CRM name is BoldTrail. The card is a placeholder and is not connected. RE Leads Watch is not shown as live monitoring.

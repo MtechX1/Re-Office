@@ -56,8 +56,16 @@ export const FLOORS = [
     sectors: SECTORS,
   },
   {
-    id: "media",
+    id: "analyzer",
     order: 7,
+    name: "Analyzer",
+    kicker: "Deal analysis",
+    summary: "Full deal analysis: comps, ARV, rehab budget, cash flow, ROI, risk flags.",
+    sectors: SECTORS,
+  },
+  {
+    id: "media",
+    order: 8,
     name: "Media",
     kicker: "Studio",
     summary: "Photo and video edits, short captioned clips, and other creative pieces.",
@@ -82,6 +90,7 @@ export const SLOT_IDS = [
   "marketing.desk",
   "transactions.desk",
   "research.desk",
+  "analyzer.desk",
   "media.desk",
 ] as const;
 
@@ -102,6 +111,7 @@ const listings = botForFloor("listings");
 const marketing = botForFloor("marketing");
 const transactions = botForFloor("transactions");
 const research = botForFloor("research");
+const analyzer = botForFloor("analyzer");
 const media = botForFloor("media");
 
 export const SLOTS: readonly SlotDefinition[] = [
@@ -119,6 +129,7 @@ export const SLOTS: readonly SlotDefinition[] = [
     botId: transactions.id,
   },
   { id: "research.desk", floorId: "research", title: research.name, kind: "bot", locked: false, botId: research.id },
+  { id: "analyzer.desk", floorId: "analyzer", title: analyzer.name, kind: "bot", locked: false, botId: analyzer.id },
   { id: "media.desk", floorId: "media", title: media.name, kind: "bot", locked: false, botId: media.id },
 ];
 

@@ -57,6 +57,14 @@ export const OFFICE_BOTS = [
       "Covers commercial and residential market analysis, neighborhoods, and valuations. Northeast Florida MLS access setup is required and not connected.",
   },
   {
+    id: "1e72ac85-3781-40c7-b9c7-1fb872c11320",
+    name: "Property Analyzer",
+    floorId: "analyzer",
+    lane: "Analyzer",
+    role: "analyzer",
+    summary: "Full deal analysis: comps, ARV, rehab budget, cash flow, ROI, risk flags.",
+  },
+  {
     id: "8a76c58f-cbf6-478b-93df-75075e074916",
     name: "RE Media Studio",
     floorId: "media",
@@ -77,7 +85,14 @@ export const LISTINGS_DESK_ID = "3be017a1-3506-418c-8503-76ef3f55b57d" satisfies
 export const MARKETING_DESK_ID = "7d21784b-1021-4693-be2f-9d7ffd578722" satisfies BotId;
 export const CLOSING_DESK_ID = "4be523e7-0852-47d0-859e-efc51c4e8335" satisfies BotId;
 export const MARKET_RESEARCH_ID = "2d5decd1-e475-4c78-9281-85fc6baca121" satisfies BotId;
+export const PROPERTY_ANALYZER_ID = "1e72ac85-3781-40c7-b9c7-1fb872c11320" satisfies BotId;
 export const MEDIA_STUDIO_ID = "8a76c58f-cbf6-478b-93df-75075e074916" satisfies BotId;
+
+/** Extra ntfy names that seat an allowlisted bot. Display names and ids are matched too. */
+const BOT_ALIASES: readonly { alias: string; id: BotId }[] = [
+  { alias: "analyzer", id: PROPERTY_ANALYZER_ID },
+  { alias: "Property Analyzer", id: PROPERTY_ANALYZER_ID },
+];
 
 /**
  * Kept out of this building. Not deleted anywhere else.
@@ -118,6 +133,10 @@ for (const bot of OFFICE_BOTS) {
   ALLOWED_BY_KEY.set(normalizeBotKey(bot.name), bot.id);
   ALLOWED_BY_KEY.set(normalizeBotKey(bot.id), bot.id);
   ALLOWED_BY_KEY.set(bot.id.toLowerCase(), bot.id);
+}
+for (const alias of BOT_ALIASES) {
+  ALLOWED_BY_KEY.set(normalizeBotKey(alias.alias), alias.id);
+  ALLOWED_BY_KEY.set(alias.alias.toLowerCase(), alias.id);
 }
 
 const EXCLUDED_KEYS = new Set<string>();

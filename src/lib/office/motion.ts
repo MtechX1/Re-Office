@@ -1,4 +1,5 @@
 import type { DeskActivity } from "@/lib/office/activity";
+import { FLOORS } from "@/lib/office/definitions";
 import type { BotStatusName } from "@/lib/ntfy/parser";
 import type { PublicPhase } from "@/lib/ntfy/stream";
 
@@ -202,7 +203,7 @@ export function tallyDesks(rows: readonly Pick<DeskActivity, "quiet" | "currentS
  * "all live" means the stream is up and every office bot reported within 24h.
  * A live socket alone does not mark a quiet desk live.
  */
-export function connectionLine(phase: PublicPhase["phase"], reportedBots: number, floors = 7): string {
+export function connectionLine(phase: PublicPhase["phase"], reportedBots: number, floors = FLOORS.length): string {
   const n = Number.isFinite(reportedBots) ? Math.max(0, Math.floor(reportedBots)) : 0;
   const noun = n === 1 ? "bot" : "bots";
   const where = `${n} ${noun} on ${floors} floors`;
